@@ -1,6 +1,6 @@
 [package]
 name = "ogmara-push-gateway"
-version = "0.9.1"
+version = "0.9.2"
 edition = "2021"
 authors = ["Ogmara Contributors"]
 license = "MIT"
@@ -62,7 +62,7 @@ ece = "2.3"
 aes-gcm = "0.10"
 
 # Robust URL parsing for the Web Push SSRF allowlist (audit 2026-06-07 W7)
-url = "2.5"
+url = "2.5.9"
 
 # Utilities
 urlencoding = "2.1"
