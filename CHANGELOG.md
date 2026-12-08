@@ -5,6 +5,21 @@ All notable changes to the Ogmara Push Gateway will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.3] - 2026-12-08
+
+### Security
+
+- **`serde_json` 1.0.149 → 1.0.157** (runtime; RUSTSEC-2026-0650 and
+  RUSTSEC-2026-0649, published 2026-12-06). 0650: parsing a
+  `serde_json::Value` from untrusted input could overflow the stack through
+  the `$serde_json::private::RawValue` token — `raw_value` is enabled in this
+  build (axum) and the gateway parses a request field (`channel_id`) as a
+  `Value`, so a crafted request could crash the process. `Cargo.toml` floor
+  is now `1.0.157`.
+- **`ed25519-dalek` 2.2 → 3.0** (signature verification only), which moves
+  curve25519-dalek to 5.x and clears RUSTSEC-2026-0620; its entry in
+  `.cargo/audit.toml` is removed (the ignore list is empty).
+
 ## [0.9.2] - 2026-12-03
 
 ### Security
